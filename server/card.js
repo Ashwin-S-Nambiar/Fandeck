@@ -81,8 +81,8 @@ export function paletteCard(palette, icon) {
             marginTop: 22,
           },
         },
-        h('span', {}, 'Build a palette, check its contrast,'),
-        h('span', {}, 'and take it anywhere.'),
+        h('span', {}, 'Lock the ones you like, shuffle the rest'),
+        h('span', {}, 'and check every pair for contrast.'),
       ),
     ),
     h(

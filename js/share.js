@@ -16,7 +16,7 @@ export function sharedPalette(params) {
 }
 
 export function paletteImage({ colors, mode }) {
-  return `${SHARE_ORIGIN}/api/og?${new URLSearchParams({ c: colors.join('-'), m: mode.id, v: '1' })}`;
+  return `${SHARE_ORIGIN}/api/og?${new URLSearchParams({ c: colors.join('-'), m: mode.id, v: '2' })}`;
 }
 
 export function paletteMeta(palette) {
@@ -27,7 +27,7 @@ export function paletteMeta(palette) {
   });
   return {
     title: `${palette.mode.label} palette · Fandeck`,
-    description: `Five colors to take anywhere: ${palette.colors.map((hex) => `#${hex}`).join(', ')}. Check contrast and export on Fandeck.`,
+    description: `Five colors that work together: ${palette.colors.map((hex) => `#${hex}`).join(', ')}. Open it on Fandeck to check contrast or export it.`,
     image: paletteImage(palette),
     url: `${SHARE_ORIGIN}/?${params}`,
   };

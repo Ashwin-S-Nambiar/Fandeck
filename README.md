@@ -30,7 +30,7 @@ the app is one html file, one stylesheet and ten small modules, loaded straight 
   <img src="./docs/screenshots/Fandeck-7.webp" width="32%" alt="the export sheet on a phone, on the png tab, showing the palette as an image with download and copy image buttons">
 </p>
 
-- **live, not a button.** change the base color or the harmony and the palette follows. dragging the picker waits 260 ms after you stop before it asks the api, and a new request cancels the one in flight, so the last color you touched is the one you get.
+- **live.** change the base color or the harmony and the palette follows. dragging the picker waits 260 ms after you stop before it asks the api, and a new request cancels the one in flight, so the last color you touched is the one you get.
 - **all eight harmonies.** mono, mono dark, mono light, analogic, complement, analogic plus complement, triad and quad, all visible at once. the old site only had seven.
 - **lock and shuffle.** lock any chip and it stays put while the others change. `space` shuffles to a random base and leaves locked chips alone.
 - **names on everything.** every color has a name from the api, even ones that came from a shared link or were mixed offline.
@@ -57,7 +57,7 @@ GET https://www.thecolorapi.com/scheme?hex=2A9D8F&mode=analogic&count=5
 
 the api answers in about 0.7 to 1 s, has open cors and needs no key. i fired a dozen back to back calls at it and none were throttled, so live updates are fine as long as they are debounced.
 
-- **locks are just slots.** a new scheme comes back as five colors. unlocked slots take the color at their index, locked slots keep theirs. nothing clever, and it never surprises you.
+- **locks are just slots.** a new scheme comes back as five colors. unlocked slots take the color at their index, locked slots keep theirs.
 - **no flash while it thinks.** chips keep their old colors until the new ones land, and only show a shimmer if the answer takes longer than 160 ms.
 - **it still works when the api doesn't.** if a request fails, the same harmony is mixed locally in hsl and a toast offers a retry. those colors have no names until the api is back.
 - **names get filled in.** colors that arrive without a name, from a link or from history, are looked up with `/id?hex=` and cached for the session.
@@ -73,7 +73,7 @@ the api gives hex, rgb, hsl and cmyk, but not oklch or contrast, so [`js/color.j
 
 ## the design
 
-it is laid out like a paint chip, because that is what a palette is when it is not on a screen.
+it is laid out like the paint chips it is named after.
 
 - **no accent color.** color is judged against neutral grey, so the interface has none of its own. everything is white, grey and ink, active controls are solid black, and the only color on the page is yours.
 - **the chip.** a field of color on top, a white label underneath with a number, a name and a value, so text always sits on white instead of fighting the color. on phones the chip turns sideways into a row.
@@ -83,7 +83,7 @@ it is laid out like a paint chip, because that is what a palette is when it is n
 - **toasts are chips too.** a copied color shows up as a little chip: the color on the left, the value on a white label beside it.
 - **one screen, every screen.** from a 320 px iphone se to a 2560 px monitor, portrait or landscape, the whole app fits without scrolling. container queries shrink a chip's label as the chip gets shorter, down to just a hex and a lock on a landscape phone, and long oklch values wrap rather than get cut off.
 - **nothing jumps.** the fonts are self-hosted and preloaded with metric-matched fallbacks, the harmony picker is in the html rather than built by script, and layout shift measures 0.
-- **motion that stays out of the way.** colors crossfade with a small stagger, the harmony highlight slides with a clip-path, sheets drag down to dismiss on phones, and reduced motion swaps it all for plain fades.
+- **motion.** colors crossfade with a small stagger, the harmony highlight slides with a clip-path, sheets drag down to dismiss on phones, and reduced motion swaps it all for plain fades.
 
 ## the stack
 
