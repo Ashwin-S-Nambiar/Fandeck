@@ -90,7 +90,7 @@ export function paletteCard(palette, icon) {
       { style: { ...column, position: 'absolute', left: 622, width: 506 } },
       h(
         'div',
-        { style: { display: 'flex', gap: 7, transform: 'rotate(-4deg)' } },
+        { style: { display: 'flex', gap: 7 } },
         ...palette.colors.map((hex, i) =>
           h(
             'div',
@@ -152,34 +152,6 @@ export function paletteCard(palette, icon) {
               ),
             ),
           ),
-        ),
-      ),
-      h(
-        'div',
-        {
-          style: {
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            fontFamily: 'Fragment',
-            fontSize: 11,
-            color: '#73736e',
-            marginTop: 26,
-          },
-        },
-        h('span', {}, `${palette.mode.label.toUpperCase()} · SHARED PALETTE`),
-        h(
-          'span',
-          {
-            style: {
-              padding: '10px 12px',
-              border: '1px solid #d3d3cf',
-              borderRadius: 6,
-              background: '#fafaf9',
-              color: '#333',
-            },
-          },
-          'CSS  JSON  PNG',
         ),
       ),
     ),

@@ -23,7 +23,7 @@ test('only five valid colors are accepted; aliases and short hex normalize to on
     ),
   );
   assert.equal(paletteImage(a), paletteImage(b));
-  assert.match(paletteImage(a), /&v=2$/);
+  assert.match(paletteImage(a), /&v=3$/);
 });
 
 test('shared HTML contains the palette image without removing the app', async () => {
@@ -47,10 +47,10 @@ test('shared HTML contains the palette image without removing the app', async ()
 test('image endpoint rejects invalid colors, canonicalizes unrelated parameters and returns a cacheable 1200×630 PNG', async () => {
   const origin = 'https://fandeck.ashwin.co.in/api/og?';
   assert.equal((await GET(new Request(`${origin}c=bad`))).status, 400);
-  const redirect = await GET(new Request(`${origin}${query}&v=2&noise=20`));
+  const redirect = await GET(new Request(`${origin}${query}&v=3&noise=20`));
   assert.equal(redirect.status, 308);
-  assert.equal(redirect.headers.get('location'), `${origin}${query}&v=2`);
-  const response = await GET(new Request(`${origin}${query}&v=2`));
+  assert.equal(redirect.headers.get('location'), `${origin}${query}&v=3`);
+  const response = await GET(new Request(`${origin}${query}&v=3`));
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('content-type'), 'image/png');
   assert.equal(

@@ -172,4 +172,4 @@ palettes and color names come from [the color api](https://www.thecolorapi.com/)
 
 ---
 
-[fandeck.ashwin.co.in](https://fandeck.ashwin.co.in) · [ashwin.co.in](https://ashwin.co.in) · [notes](https://notes.ashwin.co.in) · [x](https://x.com/ashwinnambiar11) · [github](https://github.com/Ashwin-S-Nambiar)
+[fandeck.ashwin.co.in](https://fandeck.ashwin.co.in) · [ashwin.co.in](https://ashwin.co.in) · [notes](https://inspect.ashwin.co.in) · [x](https://x.com/ashwinnambiar11) · [github](https://github.com/Ashwin-S-Nambiar)

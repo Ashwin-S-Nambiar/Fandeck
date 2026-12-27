@@ -16,7 +16,7 @@ export function sharedPalette(params) {
 }
 
 export function paletteImage({ colors, mode }) {
-  return `${SHARE_ORIGIN}/api/og?${new URLSearchParams({ c: colors.join('-'), m: mode.id, v: '2' })}`;
+  return `${SHARE_ORIGIN}/api/og?${new URLSearchParams({ c: colors.join('-'), m: mode.id, v: '3' })}`;
 }
 
 export function paletteMeta(palette) {
